@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace - Profile & Settings</title>
+    <style>
+        /* Basic Reset and Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        /* Placeholder Icon Styles (Using basic unicode/text for visual representation) */
+        .icon-menu:before { content: "\2261"; }
+        .icon-home:before { content: "\2302"; }
+        .icon-edit:before { content: "\270E"; }
+        .icon-books:before { content: "\1F4DA"; }
+        .icon-heart:before { content: "\2764"; }
+        .icon-user:before { content: "\1F464"; }
+        .icon-search:before { content: "🔍"; }
+        .icon-alert:before { content: "\1F514"; }
+        .icon-arrow-right:before { content: "▶"; } /* Small right arrow for links */
+
+        /* --- Header/Navigation Bar --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid #eee;
+            background-color: #fff;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Search Bar (Fixed using Flexbox) */
+        .search-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 5px 10px; 
+            max-width: 500px;
+            flex-grow: 1; 
+            margin: 0 auto;
+        }
+        
+        .search-icon {
+            font-size: 16px; 
+            color: #888; 
+            margin-right: 8px; 
+        }
+
+        .search-container input[type="search"] {
+            flex-grow: 1; 
+            border: none; 
+            outline: none; 
+            background: transparent; 
+            padding: 0; 
+            height: 25px;
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons span {
+            margin-left: 20px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        /* --- Main Layout Grid --- */
+        .main-container {
+            display: grid;
+            /* Sidebar | Main Feed | Profile Sidebar */
+            grid-template-columns: 80px 1fr 300px; /* Slightly wider profile bar */
+            gap: 30px;
+            padding: 20px 30px;
+            max-width: 1300px; 
+            margin: 0 auto;
+        }
+
+        /* --- Left Sidebar/Navigation --- */
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px; 
+            gap: 30px;
+            border-right: 1px solid #ddd;
+        }
+
+        .sidebar-nav a {
+            font-size: 24px;
+            color: #555;
+            text-decoration: none;
+        }
+        
+        /* --- Main Content/Feed --- */
+        .main-content {
+            padding-right: 30px;
+        }
+
+        .feed-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 5px 0;
+            margin-right: 25px;
+            font-weight: normal;
+            cursor: pointer;
+            color: #888;
+            padding-bottom: 10px;
+        }
+
+        .tab.active {
+            font-weight: bold;
+            border-bottom: 2px solid #000; 
+            color: #000;
+        }
+
+        .feed-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .feed-item-text {
+            flex-grow: 1;
+        }
+
+        /* Placeholder Lines for Text */
+        .line {
+            height: 8px;
+            background-color: #ddd;
+            margin-bottom: 10px;
+            border-radius: 2px;
+        }
+        .line:nth-child(1) { width: 90%; } 
+        .line:nth-child(2) { width: 98%; }
+        .line:nth-child(3) { width: 70%; }
+
+        .feed-item-image {
+            width: 120px;
+            height: 90px;
+            background-color: #ddd;
+            position: relative;
+            margin-left: 20px;
+        }
+        /* Placeholder for the 'X' */
+        .feed-item-image::before, .feed-item-image::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 2px;
+            background: #aaa;
+        }
+        .feed-item-image::before { transform: translate(-50%, -50%) rotate(45deg); }
+        .feed-item-image::after { transform: translate(-50%, -50%) rotate(-45deg); }
+        
+        /* --- Profile/Settings Sidebar --- */
+        .profile-sidebar {
+            padding: 10px 0 0 10px;
+        }
+
+        .profile-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-pic {
+            font-size: 60px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .profile-username {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .profile-email {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .settings-section {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+
+        .settings-section h4 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .setting-link {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .setting-link span:last-child {
+            color: #888;
+            font-size: 10px;
+            margin-left: 10px;
+        }
+
+        /* Toggle Switch Styling (Custom implementation based on wireframe) */
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+        }
+        
+        .toggle-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        
+        .toggle-dot.active {
+            background-color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <span class="icon-menu logo">SafeSpace</span>
+        
+        <div class="search-container">
+            <span class="search-icon"></span>
+            <input type="search" placeholder="Search" aria-label="Search">
+        </div>
+        
+        <div class="header-icons">
+            <span class="icon-alert"></span>
+            <span class="icon-user"></span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="icon-home" title="Home"></a>
+            <a href="#" class="icon-edit" title="Write/Edit"></a>
+            <a href="#" class="icon-books" title="Library/Books"></a>
+            <a href="#" class="icon-heart" title="Favorites"></a>
+        </nav>
+
+        <main class="main-content">
+            <div class="feed-tabs">
+                <div class="tab active">For you</div>
+                <div class="tab">Featured</div>
+            </div>
+
+            <section class="feed">
+                <article class="feed-item">
+                    <div class="feed-item-text">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                    <div class="feed-item-image"></div>
+                </article>
+                
+                <article class="feed-item">
+                    <div class="feed-item-text">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                    <div class="feed-item-image"></div>
+                </article>
+                
+                <article class="feed-item">
+                    <div class="feed-item-text">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                    <div class="feed-item-image"></div>
+                </article>
+            </section>
+        </main>
+
+        <aside class="profile-sidebar">
+            
+            <div class="profile-header">
+                <span class="icon-user profile-pic"></span>
+                <div class="profile-username">Username</div>
+                <div class="profile-email">email</div>
+            </div>
+
+            <div class="settings-section">
+                <h4>Personal Information</h4>
+                
+                <div class="setting-item">
+                    <a href="#" class="setting-link">
+                        <span>Username</span>
+                        <span class="icon-arrow-right"></span>
+                    </a>
+                </div>
+                
+                <div class="setting-item">
+                    <a href="#" class="setting-link">
+                        <span>Email</span>
+                        <span class="icon-arrow-right"></span>
+                    </a>
+                </div>
+                
+                <div class="setting-item">
+                    <a href="#" class="setting-link">
+                        <span>Change Password</span>
+                        <span class="icon-arrow-right"></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>Preference</h4>
+                
+                <div class="setting-item">
+                    <span>Theme</span>
+                    <div class="toggle-switch">
+                        <div class="toggle-dot active" title="Light Mode"></div>
+                        <div class="toggle-dot" title="Dark Mode"></div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <span>Notification</span>
+                    <div class="toggle-switch">
+                        <div class="toggle-dot active"></div>
+                        <div class="toggle-dot"></div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <span>Offline</span>
+                    <div class="toggle-switch">
+                        <div class="toggle-dot"></div>
+                        <div class="toggle-dot active"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>About</h4>
+                
+                <div class="setting-item">
+                    <a href="#" class="setting-link">
+                        <span>Privacy Policy</span>
+                    </a>
+                </div>
+                
+                <div class="setting-item">
+                    <a href="#" class="setting-link">
+                        <span>Terms of Service</span>
+                    </a>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace - Editor</title>
+    <style>
+        /* Basic Reset and Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        /* Placeholder Icon Styles (Using basic unicode/text for visual representation) */
+        .icon-menu:before { content: "\2261"; } /* Hamburger menu (top left) */
+        .icon-home:before { content: "\2302"; } /* Home */
+        .icon-edit:before { content: "\270E"; } /* Pencil/Edit (Active) */
+        .icon-books:before { content: "\1F4DA"; } /* Books/Library */
+        .icon-heart:before { content: "\2764"; } /* Heart/Favorites */
+        .icon-user:before { content: "\1F464"; } /* User profile */
+        .icon-search:before { content: "🔍"; } /* Search icon */
+        .icon-alert:before { content: "\1F514"; } /* Bell/Alert */
+
+        /* --- Header/Navigation Bar --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid #eee;
+            background-color: #fff;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 5px 10px; 
+            max-width: 500px;
+            flex-grow: 1; 
+            margin: 0 auto;
+        }
+        
+        .search-icon {
+            font-size: 16px; 
+            color: #888; 
+            margin-right: 8px; 
+        }
+
+        .search-container input[type="search"] {
+            flex-grow: 1; 
+            border: none; 
+            outline: none; 
+            background: transparent; 
+            padding: 0; 
+            height: 25px;
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons span {
+            margin-left: 20px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        /* --- Main Layout Grid --- */
+        .main-container {
+            display: grid;
+            /* Sidebar | Editor Area */
+            grid-template-columns: 80px 1fr; 
+            min-height: calc(100vh - 56px); /* Full viewport height minus header height */
+        }
+
+        /* --- Left Sidebar/Navigation --- */
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            border-right: 1px solid #ddd;
+            gap: 30px;
+        }
+
+        .sidebar-nav a {
+            font-size: 24px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        /* Highlight the active (Edit) icon */
+        .sidebar-nav a.active {
+            color: #000;
+        }
+        
+        /* --- Editor Content Area --- */
+        .editor-content {
+            padding: 20px 40px;
+            position: relative;
+        }
+
+        /* --- Rich Text Toolbar --- */
+        .toolbar-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .toolbar {
+            display: flex;
+            align-items: center;
+            background-color: #aaa; /* Gray background from wireframe */
+            padding: 10px 15px;
+            border-radius: 4px;
+            flex-grow: 1;
+        }
+
+        .toolbar-item {
+            font-size: 20px;
+            padding: 0 10px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        /* Specific styling for the icons that are not plain text (e.g., pen, align, quote) */
+        .toolbar-item[data-icon]:before {
+            font-family: Arial, sans-serif; /* Fallback for generic icons */
+            content: attr(data-icon);
+            font-weight: normal;
+        }
+
+        .toolbar-separator {
+            width: 1px;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.4);
+            margin: 0 10px;
+        }
+
+        /* Publish Button */
+        .publish-btn {
+            background-color: #ccc; /* Lighter gray for publish button */
+            color: #000;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 15px;
+        }
+
+        /* --- Editor Fields --- */
+        .title-input {
+            font-size: 48px;
+            font-weight: bold;
+            border: none;
+            width: 100%;
+            outline: none;
+            padding: 10px 0;
+            color: #444;
+            margin-bottom: 10px;
+        }
+        
+        .content-area {
+            font-size: 18px;
+            width: 100%;
+            border: none;
+            outline: none;
+            min-height: 500px;
+            resize: none;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Placeholder text style */
+        .content-area::placeholder {
+            color: #ccc;
+            font-style: italic;
+        }
+
+        /* Right Scroll/Arrow placeholder */
+        .scroll-arrow {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 60px;
+            background-color: #ddd;
+            border-radius: 4px 0 0 4px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-arrow:before {
+            content: ">";
+            font-size: 16px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">SafeSpace</div>
+        
+        <div class="search-container">
+            <span class="icon-search search-icon"></span>
+            <input type="search" placeholder="Search" aria-label="Search">
+        </div>
+        
+        <div class="header-icons">
+            <span class="icon-alert"></span>
+            <span class="icon-user"></span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="icon-menu"></a>
+            <a href="#" class="icon-home" title="Home"></a>
+            <a href="#" class="icon-edit active" title="Write/Edit"></a>
+            <a href="#" class="icon-books" title="Library/Books"></a>
+            <a href="#" class="icon-heart" title="Favorites"></a>
+        </nav>
+
+        <main class="editor-content">
+            
+            <div class="toolbar-wrapper">
+                <div class="toolbar">
+                    <span class="toolbar-item" style="font-style: normal;">B</span>
+                    <span class="toolbar-item" style="font-style: italic;">i</span>
+                    <span class="toolbar-item" style="text-decoration: underline;">U</span>
+                    
+                    <span class="toolbar-separator"></span>
+                    
+                    <span class="toolbar-item" data-icon="✍"></span> <span class="toolbar-item" data-icon="≡"></span> <span class="toolbar-item" data-icon="🏞"></span> <span class="toolbar-item" data-icon="❝"></span> </div>
+                
+                <button class="publish-btn">Publish</button>
+            </div>
+
+            <input type="text" class="title-input" placeholder="Title">
+
+            <textarea class="content-area" placeholder="Write something..."></textarea>
+
+            <button class="scroll-arrow"></button>
+        </main>
+
+    </div>
+
+</body>
+</html>

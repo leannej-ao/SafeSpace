@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Homepage - SafeSpace{% endblock %}
+
+{% block content %}
+<div class="main-content-wrapper">
+
+        <header class="header">
+            <h1>My Library</h1> 
+            </header>
+
+        <div class="tab-controls">
+            <button class="tab-button active" data-tab="my-articles">My Articles</button>
+            <button class="tab-button" data-tab="reading-history">Reading History</button>
+        </div>
+
+        <div class="library-grid">
+            
+            <main class="main-articles-section tab-content active" id="my-articles">
+                <h2>Saved & Created Articles</h2>
+
+                <article class="article-card">
+                    <img src="placeholder-image.jpg" alt="Article Thumbnail" class="article-thumbnail">
+                    <div class="article-details">
+                        <p class="article-title">Mental Health First Steps: A Guide</p>
+                        <p class="article-summary">This article covers introductory techniques for managing daily stress and anxiety, focusing on mindfulness.</p>
+                        <p class="article-meta">Author: Jane Doe | Saved: 2 weeks ago</p>
+                        <button class="read-button">Read Now</button>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <img src="placeholder-image-2.jpg" alt="Article Thumbnail" class="article-thumbnail">
+                    <div class="article-details">
+                        <p class="article-title">Understanding Cognitive Behavioral Therapy (CBT)</p>
+                        <p class="article-summary">A deep dive into the principles and application of CBT for common challenges.</p>
+                        <p class="article-meta">Author: Community Contributor | Saved: 4 days ago</p>
+                        <button class="read-button">Read Now</button>
+                    </div>
+                </article>
+            </main>
+            
+            <section class="main-articles-section tab-content" id="reading-history">
+                <h2>Full Reading History</h2>
+                <p>Your complete list of previously read articles goes here, separate from the main sidebar list.</p>
+            </section>
+
+            <aside class="sidebar-recently-read">
+                <h3>Recently Read (History Snippets)</h3>
+                
+                <ul class="recent-list">
+                    <li><a href="#">The Benefits of Journaling</a></li>
+                    <li><a href="#">Building a Better Sleep Routine</a></li>
+                    <li><a href="#">Coping with Social Isolation</a></li>
+                    <li><a href="#">How to Practice Gratitude</a></li>
+                </ul>
+
+                <button class="view-all-button" onclick="showTab('reading-history')">View Full History</button>
+            </aside>
+
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    // Function to handle switching tabs
+    window.showTab = function(tabId) {
+        // Deactivate all buttons and hide all content
+        tabButtons.forEach(button => button.classList.remove('active'));
+        tabContents.forEach(content => content.classList.remove('active'));
+
+        // Activate the clicked button
+        const activeTabButton = document.querySelector(`.tab-button[data-tab="${tabId}"]`);
+        if (activeTabButton) {
+            activeTabButton.classList.add('active');
+        }
+
+        // Show the corresponding content
+        const activeTabContent = document.getElementById(tabId);
+        if (activeTabContent) {
+            activeTabContent.classList.add('active');
+        }
+    }
+
+    // Add event listeners to buttons
+    tabButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+            const tabId = event.target.getAttribute('data-tab');
+            showTab(tabId);
+        });
+    });
+
+    // Ensure the default tab is shown on load (My Articles)
+    showTab('my-articles');
+});
+        </script>>
+    </div>
+    <link rel="stylesheet" href="{% static 'library.css' %}">
+{% endblock %}

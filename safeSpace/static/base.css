@@ -1,0 +1,184 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #007bff; /* Modern Blue */
+    --text-color: #34495e; /* Darker, clearer text */
+    --light-bg: #f8f9fa; /* Lighter background */
+    --sidebar-width-collapsed: 80px; /* Reduced width slightly */
+    --sidebar-width-expanded: 220px;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text-color);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* --- 1. Header --- */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: white;
+    /* Use a subtle box-shadow instead of a border */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); 
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5em;
+    margin-left: 15px;
+    color: var(--primary-color);
+}
+
+/* Base button styles improved */
+#menu-toggle, #notification-btn, #profile-icon-top {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px; /* Larger hit area */
+    color: var(--text-color);
+    transition: color 0.2s, background-color 0.2s, transform 0.1s;
+    border-radius: 50%;
+}
+
+#menu-toggle:hover, #notification-btn:hover, #profile-icon-top:hover {
+    color: var(--primary-color);
+    background-color: var(--light-bg);
+}
+
+/* Search Bar (made it look cleaner) */
+.search-bar {
+    flex-grow: 1;
+    max-width: 450px;
+    display: flex;
+    align-items: center;
+    margin: 0 20px;
+    padding: 8px 15px;
+    border: 1px solid #ddd; /* Softer border */
+    border-radius: 20px;
+    background: white;
+}
+.search-bar:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 1px var(--primary-color);
+}
+.search-bar input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 1em;
+}
+
+/* --- 2. Main Layout (Sidebar + Content) --- */
+.main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar: Default Collapsed State */
+.sidebar {
+    width: var(--sidebar-width-collapsed); /* Default collapsed width */
+    background: white;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #eee;
+    transition: width 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Sidebar: Expanded State (Toggled by JS on the .app-container/app-wrapper) */
+.app-container.sidebar-expanded .sidebar {
+    width: var(--sidebar-width-expanded);
+    align-items: flex-start; /* Align links to the left */
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Sidebar: Navigation Items */
+.nav-icon {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 15px 15px; /* More padding for a better look */
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 8px; /* Slightly rounded corners */
+    transition: all 0.2s ease;
+    margin-bottom: 5px;
+}
+
+/* Only center icons in the collapsed state */
+.nav-icon i {
+    font-size: 20px;
+    min-width: 40px; /* Ensures icon alignment */
+    text-align: center;
+}
+
+/* Nav Labels (Hidden by default) */
+.nav-label {
+    display: none; /* Hide text label by default */
+    font-size: 1em;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-left: 10px;
+}
+
+/* SHOW Nav Labels when sidebar is expanded */
+.app-container.sidebar-expanded .nav-label {
+    display: block;
+}
+
+/* Hover State (Works for both collapsed and expanded) */
+.nav-icon:hover {
+    color: var(--primary-color);
+    background-color: var(--light-bg);
+}
+
+/* Active State (Current Page) */
+.nav-icon.active {
+    color: white;
+    background-color: var(--primary-color); /* Highlight the entire link */
+    /* Remove the border-left and margin-left from old CSS */
+}
+
+/* Active State Icon Color */
+.nav-icon.active i {
+    color: white;
+}
+/* Ensure the active state looks good on hover */
+.nav-icon.active:hover {
+    background-color: var(--primary-color); 
+    opacity: 0.9;
+    color: white;
+}
+
+
+.sidebar .nav-icon:first-child { 
+    margin-top: 60px; /* Reduced space from the top */
+}
+
+/* --- 3. Content Area --- */
+.content-area {
+    flex: 1;
+    padding: 30px 40px; /* Slightly less vertical padding */
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    transition: margin-left 0.3s ease-in-out; /* Match sidebar transition */
+}

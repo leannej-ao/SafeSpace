@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Feed Wireframe</title>
+    <style>
+        :root {
+            /* Define some wireframe colors */
+            --wireframe-light-gray: #f2f2f2;
+            --wireframe-medium-gray: #ccc;
+            --wireframe-dark-gray: #888;
+            --border-color: #ddd;
+            --text-line-height: 1.2;
+        }
+
+        body {
+            font-family: sans-serif;
+            margin: 40px;
+            background-color: white;
+            color: #333; /* Default text color */
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px; /* Space between main content and sidebar */
+        }
+
+        .main-content {
+            flex-grow: 1;
+            /* Based on the image, the main content takes up more space */
+            flex-basis: 65%;
+            min-width: 0; /* Ensures proper shrinking in flex layout */
+        }
+
+        .tabs {
+            display: flex;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .tab-item {
+            padding: 5px 15px 5px 0;
+            cursor: pointer;
+            font-weight: normal;
+            color: var(--wireframe-dark-gray);
+        }
+
+        .tab-item.active {
+            font-weight: 600;
+            color: #333;
+            /* Visually indicate selected tab */
+            border-bottom: 2px solid #333;
+            margin-bottom: -6px; /* Adjust to sit right on the main border line */
+        }
+
+        .feed-item {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            gap: 20px;
+            align-items: center; /* Vertically align content */
+        }
+
+        /* Remove border from the last item in the main feed */
+        .feed-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .item-text-content {
+            flex-grow: 1;
+        }
+
+        /* Placeholder for a small author icon */
+        .author-icon-small {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--wireframe-medium-gray);
+            margin-left: 10px;
+            align-self: flex-end; /* Pushes the icon to the bottom right of the text block */
+            /* Using a placeholder character for the person icon */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Text line placeholders */
+        .line {
+            height: var(--text-line-height);
+            background-color: var(--wireframe-medium-gray);
+            margin-bottom: 8px;
+            border-radius: 2px;
+        }
+
+        .line.title {
+            width: 30%;
+            height: calc(var(--text-line-height) * 1.5); /* Slightly taller for a title */
+        }
+
+        .line.full {
+            width: 100%;
+        }
+
+        .line.short {
+            width: 70%;
+        }
+
+        /* Placeholder for the main image/media */
+        .item-media-placeholder {
+            width: 180px; /* Example fixed width */
+            height: 120px; /* Example fixed height */
+            background-color: var(--wireframe-medium-gray);
+            /* Draw the cross-out lines */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .item-media-placeholder::before,
+        .item-media-placeholder::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: var(--wireframe-dark-gray);
+        }
+
+        .item-media-placeholder::before {
+            transform: rotate(45deg);
+        }
+
+        .item-media-placeholder::after {
+            transform: rotate(-45deg);
+        }
+
+        /* --- Sidebar (Recently Read) Styles --- */
+        .sidebar {
+            width: 300px; /* Example fixed width for sidebar */
+            flex-shrink: 0; /* Prevents sidebar from shrinking */
+            background-color: var(--wireframe-light-gray);
+            padding: 20px;
+        }
+
+        .sidebar-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .read-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .read-item:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Placeholder for the small profile icon in the sidebar */
+        .profile-icon-small {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: var(--wireframe-medium-gray);
+            /* Using a placeholder character for the person icon */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0; /* Prevent the icon from shrinking */
+        }
+
+        .read-item-text {
+            flex-grow: 1;
+        }
+
+        /* Sidebar text line placeholders */
+        .read-line.short {
+            width: 80%;
+            height: var(--text-line-height);
+        }
+
+        .read-line.long {
+            width: 100%;
+            height: var(--text-line-height);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="main-content">
+            <div class="tabs">
+                <div class="tab-item active">For you</div>
+                <div class="tab-item">Featured</div>
+            </div>
+
+            <div class="feed-list">
+                <div class="feed-item">
+                    <div class="item-text-content">
+                        <div class="line title"></div>
+                        <div class="line full"></div>
+                        <div class="line full"></div>
+                        <div class="line short"></div>
+                    </div>
+                    <div class="author-icon-small">&#x263a;</div> <div class="item-media-placeholder"></div>
+                </div>
+
+                <div class="feed-item">
+                    <div class="item-text-content">
+                        <div class="line title"></div>
+                        <div class="line full"></div>
+                        <div class="line full"></div>
+                        <div class="line short"></div>
+                    </div>
+                    <div class="author-icon-small">&#x263a;</div> <div class="item-media-placeholder"></div>
+                </div>
+
+                <div class="feed-item">
+                    <div class="item-text-content">
+                        <div class="line title"></div>
+                        <div class="line full"></div>
+                        <div class="line full"></div>
+                        <div class="line short"></div>
+                    </div>
+                    <div class="author-icon-small">&#x263a;</div> <div class="item-media-placeholder"></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding-top: 20px; font-size: 24px; color: var(--wireframe-dark-gray);">
+                &darr;
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="sidebar-title">Recently Read</div>
+
+            <div class="recently-read-list">
+                <div class="read-item">
+                    <div class="profile-icon-small">&#x263a;</div> <div class="read-item-text">
+                        <div class="line read-line short"></div>
+                        <div class="line read-line long"></div>
+                    </div>
+                </div>
+
+                <div class="read-item">
+                    <div class="profile-icon-small">&#x263a;</div>
+                    <div class="read-item-text">
+                        <div class="line read-line short"></div>
+                        <div class="line read-line long"></div>
+                    </div>
+                </div>
+
+                <div class="read-item">
+                    <div class="profile-icon-small">&#x263a;</div>
+                    <div class="read-item-text">
+                        <div class="line read-line short"></div>
+                        <div class="line read-line long"></div>
+                    </div>
+                </div>
+                
+                <div class="read-item">
+                    <div class="profile-icon-small">&#x263a;</div>
+                    <div class="read-item-text">
+                        <div class="line read-line short"></div>
+                        <div class="line read-line long"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

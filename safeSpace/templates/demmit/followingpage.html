@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Following - SafeSpace{% endblock %}
+
+{% block content %}
+ <div class="following-container">
+    <div class="following-card">
+      <h2><span class="blue-bar"></span>Following</h2>
+
+      <div class="profile-card">
+        <div class="profile-info">
+          <h3>User Profile Name One</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Curabitur vel...</p>
+          <small>Joined 2 days ago | 120 Followers</small>
+        </div>
+        <div class="profile-actions">
+          <span class="heart">&#10084;</span>
+          <div class="profile-img"></div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-info">
+          <h3>Another Cool Account</h3>
+          <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...</p>
+          <small>Joined 1 month ago | 500 Followers</small>
+        </div>
+        <div class="profile-actions">
+          <span class="heart active">&#10084;</span>
+          <div class="profile-img"></div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-info">
+          <h3>Health Insights Hub</h3>
+          <p>Discover daily tips for mental and physical well-being. Join our community...</p>
+          <small>Joined 3 weeks ago | 2.3K Followers</small>
+        </div>
+        <div class="profile-actions">
+          <span class="heart">&#10084;</span>
+          <div class="profile-img"></div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-info">
+          <h3>Mindfulness Journey Guide</h3>
+          <p>Guided meditations and exercises to bring peace to your everyday life...</p>
+          <small>Joined 6 months ago | 1.8K Followers</small>
+        </div>
+        <div class="profile-actions">
+          <span class="heart active">&#10084;</span>
+          <div class="profile-img"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.heart').forEach(heart => {
+  heart.addEventListener('click', () => {
+    heart.classList.toggle('active');
+  });
+});
+  </script>
+    <link rel="stylesheet" href="{% static 'following.css' %}">
+{% endblock %}

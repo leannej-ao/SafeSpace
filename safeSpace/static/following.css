@@ -1,0 +1,103 @@
+body {
+  background-color: #f5f7fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.following-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 0;
+}
+
+/* WIDER CARD */
+.following-card {
+  background: #fff;
+  width: 100%;
+  max-width: 1200px; /* increased from 950px */
+  border-radius: 12px;
+  padding: 40px 50px; /* slightly more padding */
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.following-card h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.blue-bar {
+  display: inline-block;
+  width: 6px;
+  height: 35px;
+  background: #007bff;
+  margin-right: 12px;
+  border-radius: 3px;
+}
+
+.profile-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 25px 30px;
+  margin-bottom: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h3 {
+  font-size: 20px;
+  margin: 0 0 8px 0;
+  color: #222;
+}
+
+.profile-info p {
+  font-size: 16px;
+  color: #555;
+  margin: 0 0 10px 0;
+  max-width: 80%;
+}
+
+.profile-info small {
+  color: #777;
+  font-size: 14px;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.heart {
+  font-size: 26px;
+  cursor: pointer;
+  color: #ccc;
+  transition: color 0.2s ease;
+}
+
+.heart.active {
+  color: #e63946;
+}
+
+.profile-img {
+  width: 70px;
+  height: 70px;
+  background: #d9d9d9;
+  border-radius: 10px;
+}

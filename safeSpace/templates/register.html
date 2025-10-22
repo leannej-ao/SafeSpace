@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace - Register</title>
+    <style>
+        /* Basic Reset and Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            /* Use flexbox to center content on the page */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Registration Container --- */
+        .register-container {
+            width: 100%;
+            max-width: 450px; /* Set a reasonable width for the form */
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* --- Logo/Title --- */
+        .logo {
+            font-size: 50px;
+            font-weight: normal;
+            margin-bottom: 50px;
+        }
+
+        /* --- Input Group Styling --- */
+        .input-group {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .input-group input {
+            flex-grow: 1; /* Makes the input field fill the remaining space */
+            border: none;
+            outline: none;
+            font-size: 16px;
+            padding-left: 10px;
+        }
+
+        /* Placeholder Icon Styles (Using basic unicode/text for visual representation) */
+        .input-group::before {
+            font-size: 20px;
+            color: #888;
+            margin-right: 10px;
+        }
+
+        .email-input::before {
+            content: "\1F464"; /* User icon (or generic person icon) */
+        }
+
+        .password-input::before,
+        .confirm-password-input::before {
+            content: "\1F512"; /* Lock icon */
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            text-decoration: none; /* For the 'Login now' link */
+        }
+
+        /* Register Button (Primary Action) */
+        .btn-primary {
+            background-color: #aaa; /* Gray color from wireframe */
+            color: #fff;
+            margin-bottom: 50px;
+        }
+
+        /* Login now Button (Secondary Action) */
+        .btn-secondary {
+            background-color: #ccc; /* Lighter gray color from wireframe */
+            color: #000;
+            width: 200px; /* Smaller width for secondary button */
+            margin: 15px auto 0; /* Center it below the text */
+            padding: 10px;
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        /* "Already a member?" text */
+        .minor-text {
+            color: #333;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        
+        <h1 class="logo">SafeSpace</h1>
+
+        <div class="input-group email-input">
+            <input type="email" placeholder="Enter Email" aria-label="Enter Email">
+        </div>
+
+        <div class="input-group password-input">
+            <input type="password" placeholder="Enter Password" aria-label="Enter Password">
+        </div>
+        
+        <div class="input-group confirm-password-input">
+            <input type="password" placeholder="Confirm Password" aria-label="Confirm Password">
+        </div>
+
+        <button class="btn btn-primary">Register</button>
+
+        <p class="minor-text">Already a member?</p>
+        <a href="#" class="btn btn-secondary">Login now</a>
+
+    </div>
+
+</body>
+</html>

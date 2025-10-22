@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace - Library (Reading History)</title>
+    <style>
+        /* Basic Reset and Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        /* Placeholder Icon Styles (Using basic unicode/text for visual representation) */
+        .icon-menu:before { content: "\2261"; }
+        .icon-home:before { content: "\2302"; }
+        .icon-edit:before { content: "\270E"; }
+        .icon-books:before { content: "\1F4DA"; } /* Active icon */
+        .icon-heart:before { content: "\2764"; }
+        .icon-user:before { content: "\1F464"; }
+        .icon-search:before { content: "🔍"; }
+        .icon-alert:before { content: "\1F514"; }
+
+        /* --- Header/Navigation Bar --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid #eee;
+            background-color: #fff;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Search Bar (Fixed using Flexbox) */
+        .search-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 5px 10px; 
+            max-width: 500px;
+            flex-grow: 1; 
+            margin: 0 auto;
+        }
+        
+        .search-icon {
+            font-size: 16px; 
+            color: #888; 
+            margin-right: 8px; 
+        }
+
+        .search-container input[type="search"] {
+            flex-grow: 1; 
+            border: none; 
+            outline: none; 
+            background: transparent; 
+            padding: 0; 
+            height: 25px;
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons span {
+            margin-left: 20px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        /* --- Main Layout Grid --- */
+        .main-container {
+            display: grid;
+            /* Sidebar | Content Area */
+            grid-template-columns: 80px 1fr; 
+            min-height: calc(100vh - 56px); /* Full viewport height minus header height */
+        }
+
+        /* --- Left Sidebar/Navigation --- */
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            border-right: 1px solid #ddd;
+            gap: 30px;
+        }
+
+        .sidebar-nav a {
+            font-size: 24px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        /* Highlight the active (Books/Library) icon */
+        .sidebar-nav a.active {
+            color: #000;
+        }
+        
+        /* --- Library Content Area --- */
+        .library-content {
+            padding: 20px 40px;
+        }
+
+        .library-content h1 {
+            font-size: 36px;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* Tabs (My Articles / Reading History) */
+        .content-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 5px 0;
+            margin-right: 25px;
+            font-weight: normal;
+            cursor: pointer;
+            color: #888;
+            padding-bottom: 10px;
+        }
+
+        .tab.active {
+            font-weight: bold;
+            border-bottom: 2px solid #000; 
+            color: #000;
+        }
+
+        /* Info Message and Clear Button */
+        .history-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-right: 30px; /* Space from the right edge */
+        }
+
+        .info-text {
+            color: #555;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .clear-history-btn {
+            background-color: #aaa; /* Gray color from wireframe */
+            color: #fff;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* --- Article List Styles --- */
+        .article-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f8f8; /* Gray background for article items */
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .article-item-text {
+            flex-grow: 1;
+        }
+
+        /* Placeholder Lines for Text */
+        .line {
+            height: 8px;
+            background-color: #ddd;
+            margin-bottom: 10px;
+            border-radius: 2px;
+        }
+        .line:nth-child(1) { width: 50%; background-color: #ccc; } /* Shorter, darker for the title line */
+        .line:nth-child(2) { width: 90%; }
+        .line:nth-child(3) { width: 80%; }
+
+        .article-item-image {
+            width: 120px;
+            height: 90px;
+            background-color: #ddd;
+            position: relative;
+            margin-left: 20px;
+        }
+        /* Placeholder for the 'X' in the wireframe image box */
+        .article-item-image::before, .article-item-image::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 2px;
+            background: #aaa;
+        }
+        .article-item-image::before {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        .article-item-image::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+        
+        /* Right Scroll/Arrow placeholder (from previous editor wireframe) */
+        .scroll-arrow {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 60px;
+            background-color: #ddd;
+            border-radius: 4px 0 0 4px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-arrow:before {
+            content: ">";
+            font-size: 16px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <span class="icon-menu logo">SafeSpace</span>
+        
+        <div class="search-container">
+            <span class="search-icon"></span>
+            <input type="search" placeholder="Search" aria-label="Search">
+        </div>
+        
+        <div class="header-icons">
+            <span class="icon-alert"></span>
+            <span class="icon-user"></span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="icon-home" title="Home"></a>
+            <a href="#" class="icon-edit" title="Write/Edit"></a>
+            <a href="#" class="icon-books active" title="Library"></a>
+            <a href="#" class="icon-heart" title="Favorites"></a>
+        </nav>
+
+        <main class="library-content">
+            
+            <h1>Library</h1>
+            
+            <div class="content-tabs">
+                <div class="tab">My Articles</div>
+                <div class="tab active">Reading History</div>
+            </div>
+
+            <div class="history-info">
+                <p class="info-text">You can clear your reading history for a fresh start.</p>
+                <button class="clear-history-btn">Clear history</button>
+            </div>
+
+            <section class="article-list">
+                
+                <article class="article-item">
+                    <div class="article-item-text">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                    <div class="article-item-image"></div>
+                </article>
+                
+                <article class="article-item">
+                    <div class="article-item-text">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                    <div class="article-item-image"></div>
+                </article>
+                
+                </section>
+        </main>
+
+        <button class="scroll-arrow"></button>
+
+    </div>
+
+</body>
+</html>

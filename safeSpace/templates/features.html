@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace Dashboard (Featured)</title>
+    <style>
+        /* Basic Reset and Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        /* Placeholder Icon Styles (Using basic unicode/text for visual representation) */
+        .icon-menu:before { content: "\2261"; } /* Hamburger menu (implied, top left) */
+        .icon-home:before { content: "\2302"; } /* Home */
+        .icon-edit:before { content: "\270E"; } /* Pencil/Edit */
+        .icon-books:before { content: "\1F4DA"; } /* Books/Library */
+        .icon-heart:before { content: "\2764"; } /* Heart/Favorites */
+        .icon-user:before { content: "\1F464"; } /* User profile */
+        .icon-search:before { content: "🔍"; } /* Search icon */
+        .icon-alert:before { content: "\1F514"; } /* Bell/Alert */
+
+        /* --- Header/Navigation Bar --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid #eee;
+            background-color: #fff;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Search Bar (Centered and fixed) */
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #f0f0f0; /* Light gray background for search box */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 5px 10px; 
+            max-width: 500px;
+            flex-grow: 1; 
+            margin: 0 50px;
+        }
+        
+        .search-icon {
+            font-size: 16px; 
+            color: #888; 
+            margin-right: 8px; 
+        }
+
+        .search-container input[type="search"] {
+            flex-grow: 1; 
+            border: none; 
+            outline: none; 
+            background: transparent; 
+            padding: 0; 
+            height: 25px;
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons span {
+            margin-left: 20px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        /* --- Main Layout --- */
+        .main-container {
+            display: grid;
+            /* Sidebar | Main Feed | Recently Read */
+            grid-template-columns: 80px 1fr 280px; 
+            gap: 30px;
+            padding: 20px 30px;
+            max-width: 1300px; 
+            margin: 0 auto;
+        }
+
+        /* --- Left Sidebar/Navigation --- */
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px; 
+            gap: 30px;
+        }
+
+        .sidebar-nav a {
+            font-size: 24px;
+            color: #555;
+            text-decoration: none;
+        }
+        
+        /* --- Main Content/Feed --- */
+        .main-content {
+            border-right: 1px solid #ddd;
+            padding-right: 30px;
+        }
+
+        .feed-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 5px 0;
+            margin-right: 25px;
+            font-weight: normal;
+            cursor: pointer;
+            color: #888;
+            padding-bottom: 10px; /* Space for the underline */
+        }
+
+        .tab.active {
+            font-weight: bold;
+            border-bottom: 2px solid #000; /* Active tab underline */
+            color: #000;
+        }
+
+        .feed-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .feed-item-text {
+            flex-grow: 1;
+        }
+        
+        .item-author {
+            font-size: 20px; 
+            color: #888;
+            margin-top: 10px;
+        }
+
+        /* Placeholder Lines for Text */
+        .line {
+            height: 8px;
+            background-color: #ddd;
+            margin-bottom: 10px;
+            border-radius: 2px;
+        }
+        .line:nth-child(1) { width: 90%; }
+        .line:nth-child(2) { width: 98%; }
+        .line:nth-child(3) { width: 70%; }
+
+        .feed-item-image {
+            width: 120px;
+            height: 90px;
+            background-color: #ddd;
+            position: relative;
+            margin-left: 20px;
+        }
+        /* Placeholder for the 'X' in the wireframe image box */
+        .feed-item-image::before, .feed-item-image::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 2px;
+            background: #aaa;
+        }
+        .feed-item-image::before {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        .feed-item-image::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+        
+        /* --- Recently Read Sidebar --- */
+        .recently-read-sidebar {
+            padding-top: 10px;
+        }
+
+        .recently-read-sidebar h3 {
+            margin-top: 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .read-item {
+            background-color: #f8f8f8; 
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* Optional: subtle border/shadow */
+        }
+        
+        .read-item-content {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .read-item-icon {
+            font-size: 18px;
+            color: #888;
+            margin-right: 15px;
+        }
+        
+        /* Line styles for the 'Recently Read' items */
+        .read-item .line {
+            height: 6px;
+            background-color: #ccc;
+            margin: 5px 0;
+        }
+        .read-item .line:nth-child(1) { width: 90%; }
+        .read-item .line:nth-child(2) { width: 70%; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">SafeSpace</div>
+        
+        <div class="search-container">
+            <span class="search-icon"></span>
+            <input type="search" placeholder="Search" aria-label="Search">
+        </div>
+        
+        <div class="header-icons">
+            <span class="icon-alert"></span>
+            <span class="icon-user"></span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="icon-menu"></a> <a href="#" class="icon-home" title="Home"></a>
+            <a href="#" class="icon-edit" title="Write/Edit"></a>
+            <a href="#" class="icon-books" title="Library/Books"></a>
+            <a href="#" class="icon-heart" title="Favorites"></a>
+        </nav>
+
+        <main class="main-content">
+            <div class="feed-tabs">
+                <div class="tab">For you</div>
+                <div class="tab active">Featured</div>
+            </div>
+
+            <section class="feed">
+                <article class="feed-item">
+                    <div class="feed-item-text">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <span class="icon-user item-author"></span>
+                    </div>
+                    <div class="feed-item-image"></div>
+                </article>
+                
+                <article class="feed-item">
+                    <div class="feed-item-text">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <span class="icon-user item-author"></span>
+                    </div>
+                    <div class="feed-item-image"></div>
+                </article>
+                
+                <article class="feed-item">
+                    <div class="feed-item-text">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <span class="icon-user item-author"></span>
+                    </div>
+                    <div class="feed-item-image"></div>
+                </article>
+            </section>
+        </main>
+
+        <aside class="recently-read-sidebar">
+            <h3>Recently Read</h3>
+            
+            <div class="read-item">
+                <div class="read-item-content">
+                    <span class="icon-user read-item-icon"></span>
+                    <div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="read-item">
+                <div class="read-item-content">
+                    <span class="icon-user read-item-icon"></span>
+                    <div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="read-item">
+                <div class="read-item-content">
+                    <span class="icon-user read-item-icon"></span>
+                    <div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="read-item">
+                <div class="read-item-content">
+                    <span class="icon-user read-item-icon"></span>
+                    <div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+</body>
+</html>

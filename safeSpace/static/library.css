@@ -1,0 +1,196 @@
+/* --- Base Styles & Reset --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5; /* Light background similar to the image */
+    margin: 0;
+    padding: 0;
+}
+
+.main-content-wrapper {
+    max-width: 1200px; /* Max width for the whole page content */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Header & Tabs --- */
+.header {
+    /* Adjusted: removed 'justify-content: space-between' as only one item (h1) remains */
+    display: flex;
+    /* Keeps the h1 aligned to the left */
+    justify-content: flex-start; 
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Removed: .search-bar input CSS */
+
+.tab-controls {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    padding: 10px 15px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    color: #555;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.tab-button.active {
+    color: #007bff; /* Primary blue color */
+    border-bottom: 3px solid #007bff;
+    font-weight: bold;
+}
+
+/* --- Two-Column Layout (CSS Grid) --- */
+.library-grid {
+    display: grid;
+    /* Define columns: flexible main area (1fr) and fixed-width sidebar (300px) */
+    grid-template-columns: 1fr 300px;
+    gap: 30px; /* Space between the main content and sidebar */
+}
+
+/* Hide tab content that is not active */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Ensure only one main section is visible at a time */
+.main-articles-section {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* --- Article Card Styling (Main Content) --- */
+.article-card {
+    display: flex;
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    gap: 15px;
+    align-items: center;
+}
+
+.article-thumbnail {
+    width: 100px; 
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.article-details {
+    flex-grow: 1;
+}
+
+.article-title {
+    font-weight: bold;
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.article-summary {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0 0 10px 0;
+}
+
+.article-meta {
+    font-size: 0.8em;
+    color: #999;
+}
+
+.read-button {
+    background-color: #28a745; 
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* --- Sidebar Styling (Recently Read) --- */
+.sidebar-recently-read {
+    padding: 20px;
+    background-color: #f7f7f7; /* Slightly darker background for contrast */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.sidebar-recently-read h3 {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.recent-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.recent-list li {
+    margin-bottom: 10px;
+}
+
+.recent-list a {
+    text-decoration: none;
+    color: #007bff;
+    display: block;
+}
+
+.recent-list p {
+    margin: 0;
+}
+
+.meta-small {
+    font-size: 0.8em;
+    color: #999;
+}
+
+.view-all-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #6c757d; /* Secondary grey button */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+/* --- Responsiveness: Stack columns on smaller screens --- */
+@media (max-width: 900px) {
+    .library-grid {
+        /* On smaller screens, make columns stack vertically (1 column) */
+        grid-template-columns: 1fr;
+    }
+    
+    /* Move sidebar to the bottom on mobile to prioritize main content */
+    .sidebar-recently-read {
+        order: 1; 
+    }
+    
+    .main-articles-section {
+        order: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .article-card {
+        flex-direction: column; /* Stack article details vertically on very small screens */
+        align-items: flex-start;
+    }
+}
